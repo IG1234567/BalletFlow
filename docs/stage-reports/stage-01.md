@@ -85,6 +85,66 @@ The warning is explained under Known issues. It did not fail the test.
 - The smoke test needs a working JavaFX native toolkit. A machine without the graphical libraries JavaFX uses will fail that test even when the FXML file is valid.
 - GitHub Actions is part of the planned stack and is not added in Stage 01.
 
+## Windows ARM64 compatibility follow-up — 2026-11-30
+
+### Original problem and root cause
+
+The development machine runs Windows 11 on ARM64. Its original Microsoft JDK 21.0.12.1 was ARM64, while the JavaFX 21.0.13 Windows native artifacts available from the published Maven dependencies use the `win` x64 classifier. The OpenJFX parent POM selects that classifier based on the architecture of the JVM running Maven.
+
+With the ARM64 JDK, the JavaFX platform property was unresolved, and Maven reported dependencies with the literal classifier `${javafx.platform}`. Forcing `-Djavafx.platform=win` fetched x64 DLLs, but the ARM64 JVM could not load them: the logs reported `Can't load AMD 64-bit .dll on a ARM 64-bit platform`, followed by `No toolkit found`. The failure was an architecture mismatch, not an application source or SQL issue.
+
+### Environment and selected solution
+
+- Windows reports `Arm64`; the machine is Windows 11 Pro, build 26300. Windows 11 on ARM supports x64 application emulation. The verified x64 JDK also ran successfully on this host.
+- Kept the existing ARM64 JDK installed.
+- Installed Microsoft Build of OpenJDK 21.0.13.1 x64 in the user's tools directory from Microsoft's official download, and verified the downloaded ZIP against Microsoft's SHA-256 checksum.
+- Set user-level `JAVA_HOME` to the x64 JDK. Maven 3.8.7 is installed under the user's tools directory and is available on the user PATH.
+- The machine-level `JAVA_HOME` and machine PATH still point to the ARM64 JDK. Consequently, an unadjusted shell can resolve ARM64 `java.exe` first even though Maven uses the x64 runtime from `JAVA_HOME`. Prepend `$JAVA_HOME/bin` to the current shell PATH when `java` or `javac` must also run as x64; see the Windows ARM64 instructions in the README.
+- Selected Option A: Java 21 x64 with JavaFX 21 Windows x64 under Windows emulation. No POM or application architecture change was needed.
+
+Windows x64 emulation reference: [How emulation works on Arm](https://learn.microsoft.com/en-us/windows/arm/apps-on-arm-x86-emulation).
+
+### Project configuration review
+
+`pom.xml` was reviewed and left unchanged:
+
+- Java compiler release: 21
+- JavaFX controls and FXML: 21.0.13, with platform-native dependencies selected by their published POMs
+- JUnit Jupiter: 5.14.5, test scope
+- Maven Surefire: 3.5.6
+- JavaFX Maven plugin: 0.0.8
+- Application main class: `com.balletflow.BalletFlowApplication`
+
+With the x64 JDK, `mvn dependency:tree -Dincludes=org.openjfx:*` resolved `javafx-controls`, `javafx-graphics`, `javafx-base`, and `javafx-fxml` with the `win` classifier. No machine-specific paths or classifier overrides are committed.
+
+### Files changed for this follow-up
+
+- `README.md` — added Windows ARM64 setup and current-shell PATH instructions.
+- `docs/stage-reports/stage-01.md` — recorded the root cause, chosen environment, configuration review, and validation status.
+- `pom.xml` — not changed.
+
+### Validation on this machine
+
+Commands were run on 2026-11-30 with `JAVA_HOME` and the current process PATH set to the Microsoft x64 JDK:
+
+| Check | Result |
+| --- | --- |
+| `java -version`, `javac -version`, `mvn -version` | PASS — Microsoft OpenJDK 21.0.13.1, `os.arch=amd64`; Maven 3.8.7 reports the same x64 runtime. |
+| Git Bash PATH verification | PASS — user confirmed the `$JAVA_HOME/bin` PATH adjustment makes `java`, `javac`, and Maven resolve to Java 21 x64. |
+| `mvn dependency:tree -Dincludes=org.openjfx:*` | PASS — all four JavaFX modules resolve with the `win` classifier. |
+| `mvn clean test` | PASS — 2 tests, 0 failures, 0 errors, 0 skipped. The unnamed-module JavaFX warning was non-fatal. |
+| `mvn clean package` | PASS — the same 2 tests passed and `target/balletflow-0.1.0-SNAPSHOT.jar` was created. |
+| JavaFX application launch and visible welcome window | PASS — user ran `mvn javafx:run` and confirmed the BalletFlow window appeared. The exact window title and subtitle were not transcribed. |
+| Git identity and push | PENDING — the user confirmed the configured email is verified for `IG1234567`; GitHub CLI authentication also matches. Repository-local identity will be set to these confirmed values. Commit and push still require separate explicit approval. |
+
+### Reproduction
+
+1. On Windows 11 ARM64, install a Java 21 x64 JDK from a trusted vendor and verify its published checksum. Keep any existing ARM64 JDK if needed.
+2. Set user-level `JAVA_HOME` to the x64 JDK. Restart VS Code so new terminals inherit the user environment.
+3. In Git Bash, run `export PATH="$(cygpath -u "$JAVA_HOME")/bin:$PATH"` so standalone `java` and `javac` resolve to x64 as well. This was confirmed in the user's Git Bash session on 2026-11-30.
+4. Confirm `java -XshowSettings:properties -version` reports `os.arch = amd64` and `mvn -version` reports the x64 JDK.
+5. From the project root, run `mvn clean test`, `mvn clean package`, and `mvn javafx:run`. Confirm the window title and heading are `BalletFlow`, and the subtitle is `Ballet School Management System`.
+
 ## Manual verification
 
 1. Install JDK 21 and Maven 3.8 or newer.

@@ -52,6 +52,30 @@ mvn javafx:run
 
 The packaged jar is not a complete JavaFX launch by itself. JavaFX must be placed on the module path, which `mvn javafx:run` does. If an IDE reports that the JavaFX runtime components are missing, run the main method of `com.balletflow.Launcher` instead of `BalletFlowApplication`.
 
+### Windows on ARM64
+
+JavaFX 21.0.13 resolves its Windows native dependencies from the architecture of the JDK running Maven. Its published dependencies provide the Windows x64 (`win`) classifier, not a Windows ARM64 classifier. On Windows 11 ARM64, use a Java 21 x64 JDK under Windows x64 emulation; keep the ARM64 JDK installed if other tools need it. Set the user-level `JAVA_HOME` to the x64 JDK so Maven uses the compatible runtime.
+
+Windows may still find an ARM64 `java.exe` first because its directory precedes the user PATH. To make `java` and `javac` use the x64 JDK in the current PowerShell session, prepend `JAVA_HOME`:
+
+```powershell
+$env:Path = "$env:JAVA_HOME\bin;$env:Path"
+java -version
+javac -version
+mvn -version
+```
+
+In Git Bash, prepend the same JDK for the current shell:
+
+```bash
+export PATH="$(cygpath -u "$JAVA_HOME")/bin:$PATH"
+java -version
+javac -version
+mvn -version
+```
+
+Check `mvn -version` reports `arch: amd64`. No machine-specific JDK path or JavaFX classifier is required in `pom.xml`; Maven selects the Windows x64 JavaFX artifacts automatically when it runs on the x64 JDK.
+
 ## Project layout
 
 ```text
