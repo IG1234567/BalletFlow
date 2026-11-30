@@ -1,7 +1,6 @@
 /**
  * Application-specific exceptions.
  * <p>
- * Checked and unchecked exceptions for BalletFlow will live here in a later stage.
- * Stage 01 uses the exceptions already provided by Java and JavaFX.
+ * {@code DatabaseException} reports a failed JDBC connection and keeps the original cause.
  */
 package com.balletflow.exception;

@@ -50,7 +50,11 @@ The project does not have a `module-info.java`. Application classes stay in the 
 
 ## Persistence decision
 
-The course stack is JDBC and MySQL 8. Stage 01 does not add a driver, a connection, or a schema. When persistence starts, repositories will use `java.sql` and the MySQL Connector/J driver. An ORM and Spring Boot are outside the design: the SQL should remain visible in the Java project.
+The course stack is JDBC and MySQL 8. Stage 02 adds the official MySQL Connector/J driver and opens a connection from `com.balletflow.config`. The settings come from environment variables. The password is not stored in Git.
+
+The application database is `balletflow`. Its tables follow the final shape of the original assignment, which is documented in `docs/database-design.md`. The original SQL files are not executed. There is no Spring Boot, Hibernate, or JPA. Repositories and `PreparedStatement` queries for school records belong to a later stage. The welcome window still does not open a connection.
+
+Create the database with the five scripts in `database/README.md`. The first script must run before `balletflow` exists. The seed scripts insert missing primary keys and do not update rows that are already stored.
 
 ## What is not in the running application
 

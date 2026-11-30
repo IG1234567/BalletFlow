@@ -1,7 +1,7 @@
 /**
  * Application configuration.
  * <p>
- * Later stages will place settings such as database connection details here.
- * Stage 01 does not read a configuration file and does not open a database connection.
+ * Stage 02 reads the MySQL settings from the environment and opens a JDBC connection.
+ * The password is not stored in the source tree.
  */
 package com.balletflow.config;

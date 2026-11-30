@@ -15,6 +15,8 @@
         <maven.compiler.release>21</maven.compiler.release>
         <javafx.version>21.0.13</javafx.version>
         <junit.version>5.14.5</junit.version>
+        <!-- Official Connector/J 9.4 supports Java 21 and MySQL 8. It is JDBC only, not an ORM. -->
+        <mysql.connector.version>9.4.0</mysql.connector.version>
     </properties>
 
     <!--
@@ -205,6 +207,13 @@
                     <artifactId>javafx-fxml</artifactId>
                 </exclusion>
             </exclusions>
+        </dependency>
+
+        <!-- Official MySQL Connector/J. Stage 02 uses JDBC directly. -->
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <version>${mysql.connector.version}</version>
         </dependency>
 
         <!-- JUnit 5. The engine stays on the test classpath and is not packaged with the application. -->

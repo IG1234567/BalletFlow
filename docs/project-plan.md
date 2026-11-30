@@ -42,7 +42,7 @@ Stage 01 is approved. Stage 02 does not start until the user explicitly approves
 
 ## Stage 02 — Database Integration
 
-Status: READY. Not started. This stage may begin only after explicit user approval. No database driver, schema, or JDBC code has been added.
+Status: implemented, not approved. The schema and JDBC connection check are in the project. Approval waits for the owner's local MySQL validation. Stage 03 has not been started.
 
 ### Objective
 

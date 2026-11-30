@@ -17,7 +17,7 @@ After this stage, a student should be able to explain and modify the following.
 
 ## Roadmap
 
-The course continues through ten stages. Only Stage 01 is implemented, and it is approved. Stage 02 is ready to start after explicit approval and has not been started. Stages 03 through 10 stay locked until the previous stage is approved. The names below are the approved plan in `docs/project-plan.md`.
+The course continues through ten stages. Stage 01 is approved. Stage 02 is implemented and is not approved. Stages 03 through 10 stay locked until the previous stage is approved. The names below are the approved plan in `docs/project-plan.md`.
 
 1. Project Foundation
 2. Database Integration
@@ -30,15 +30,36 @@ The course continues through ten stages. Only Stage 01 is implemented, and it is
 9. Testing, Security and Quality
 10. GitHub Portfolio Release
 
+## Practiced in Stage 02
+
+Each concept below is present in the named type. A concept that is not listed here is not claimed for this stage.
+
+1. **Classes and objects.** `DatabaseConfig`, `DatabaseConnection`, `DatabaseHealth`, and `DatabaseHealthCheck` are separate classes. `DatabaseHealthCheck.check` creates a `DatabaseHealth` object from the values it reads.
+2. **Constructors.** `DatabaseConnection` and `DatabaseHealthCheck` receive their collaborator in a constructor. `DatabaseHealth` stores the query results in its constructor. `DatabaseConfig` keeps its constructor private.
+3. **Encapsulation.** The fields in `DatabaseConfig` and `DatabaseHealth` are private. Callers use the methods instead of the fields.
+4. **Access modifiers.** The configuration constructor and its helpers are `private`. The connection and health-check types are `public`.
+5. **Static methods.** `DatabaseConfig.fromEnvironment` and `DatabaseConfig.from` build an object without requiring an existing instance. `DatabaseHealthCheck.expectedTables` returns the table names.
+6. **Constants.** `DatabaseConfig.DEFAULT_HOST`, `DEFAULT_PORT`, and `DEFAULT_DATABASE` name the non-secret defaults. `DatabaseHealthCheck` keeps the expected table list in a constant.
+7. **Conditional statements.** `DatabaseConfig` chooses a default only when a value is absent, and it rejects an empty value when the key is present.
+8. **Exceptions.** Invalid settings throw `IllegalArgumentException`. A refused login is wrapped rather than ignored.
+9. **Custom exceptions.** `DatabaseException` is a checked exception. `DatabaseConnection.open` and `DatabaseHealthCheck.check` declare it.
+10. **Try-with-resources.** `DatabaseHealthCheck.check` closes the `Connection`. The query helpers close the `Statement` and the `ResultSet`.
+11. **JDBC.** `DatabaseConnection.open` calls `DriverManager.getConnection`.
+12. **SQL execution from Java.** `DatabaseHealthCheck` runs `SELECT 1`, `SELECT DATABASE()`, and `SELECT VERSION()`.
+13. **ResultSet.** The private `readInt` and `readString` methods move the cursor with `ResultSet.next` and read the first column.
+14. **Environment variables.** `DatabaseConfig.fromEnvironment` reads `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, and `DB_PASSWORD`.
+15. **Unit testing.** `DatabaseConfigTest` checks valid settings, defaults, and rejected values without MySQL.
+16. **Integration testing.** `DatabaseIntegrationTest` opens MySQL when the environment can reach it. When it cannot, JUnit reports those tests as skipped.
+
+`PreparedStatement` is not used yet. Parameterized school queries belong to the repository stage.
+
 ## Not practiced yet
 
-These objectives belong to later stages. The packages exist so the names are already familiar.
+These objectives belong to later stages.
 
 - Design small domain classes with clear fields and constructors (`model`).
 - Validate input and report the result without using a JavaFX control (`validation`).
-- Choose checked or unchecked exceptions and avoid catching `Exception` (`exception`).
-- Open a JDBC `Connection`, use a `PreparedStatement`, and close both (`repository`).
-- Keep SQL parameters out of the source repository (`config`).
+- Use a `PreparedStatement` for a school query (`repository`).
 - Put a use case in a service method that a controller can call (`service`).
 - Remove duplication only when a second caller appears (`util`).
 

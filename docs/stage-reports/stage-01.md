@@ -351,6 +351,26 @@ The owner then approved a working-branch publication. The closure documents are 
 | Screenshot files | PENDING | Add the two sanitized files named above. |
 | Remaining limitations | PASS | The five current limitations are listed and are not claimed as finished work. |
 
+## Confirmed local Windows results
+
+The owner confirmed these results on the Windows machine after Stage 01 was approved. They are separate from the Linux runs recorded above. This remote environment did not repeat the Windows commands.
+
+| Check | Confirmed local result |
+| --- | --- |
+| Operating system | Windows 11 ARM64, using a Java 21 x64 JDK |
+| Java | 21 x64 |
+| Maven | 3.8.7 |
+| JavaFX | 21.0.13 |
+| VS Code | 0 errors and 0 warnings |
+| Automated tests | 2 passed |
+| `mvn test` | `BUILD SUCCESS` |
+| `mvn package` | `BUILD SUCCESS` |
+| Welcome window | Visually verified |
+| Working tree | Clean |
+| Local GitHub account | `IG1234567` |
+
+The local GitHub account is the account on the owner's machine. It is not the account used by a remote agent. Earlier remote pushes from this environment were authenticated as `cursor` when `gh auth status` was checked here. The consolidated `main` commit `0ea0359` was created by the owner. Its author and committer are `IG1234567`, which this report records from `git log` after `main` was fetched. That does not mean a remote agent was authenticated as `IG1234567`.
+
 ## Stop
 
-Stage 01 is approved and is closed by this documentation update. Stage 02 has not been started. Do not add MySQL, JDBC, domain models, new screens, or GitHub Pages until the user explicitly approves Stage 02.
+Stage 01 is approved. Stage 02 is a separate change. GitHub Pages remains a Stage 10 deliverable and is not part of Stage 01.

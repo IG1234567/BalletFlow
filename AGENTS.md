@@ -12,19 +12,21 @@ These rules apply to every change in this repository.
 8. Keep code, comments, and documentation in English.
 9. Use the approved ten-stage roadmap. Do not replace it with a shorter plan.
 10. Wait for explicit approval before starting the next stage.
-11. Do not impersonate the repository owner, `IG1234567`. A working-branch commit uses the account that is actually authenticated. The final commit on the default branch is created locally by `IG1234567`.
+11. Do not impersonate the repository owner, `IG1234567`. A commit uses the account that is actually authenticated. It must not use the name or email of `IG1234567` unless that account is the one authenticated for the push.
 12. Report blockers and architectural decisions in the stage report. Do not hide an unresolved environment problem behind a claim that the application is finished.
 
-## Git identity
+## Git workflow
+
+Work happens on `main` only.
+
+1. Do not create a branch.
+2. Do not create a pull request.
+3. Keep one commit for each approved stage. The Stage 02 message is `Stage 2 Database Integration`.
+4. Preserve an approved stage commit. Stage 01 is `0ea0359`, `Stage 1 Project Foundation`.
+5. Do not add a Cursor or Copilot co-author trailer.
+6. Do not force-push and do not rewrite a published commit unless the owner explicitly approves that rewrite.
+7. If the active GitHub account is not `IG1234567`, do not commit as the owner and do not push. Report the blocker.
 
 Git commit authorship and GitHub push authentication are separate checks. A matching Git author name does not prove that the authenticated push account belongs to the repository owner.
-
-The approved workflow is:
-
-1. A remote agent may commit and push a working branch when the owner asks for that branch.
-2. That commit uses the authenticated account. It must not use the name or email of `IG1234567` unless that account is the one actually authenticated.
-3. The owner pulls the working branch, reviews it, and tests it locally.
-4. The owner consolidates the default branch locally. That final commit has author `IG1234567`, committer `IG1234567`, and no Cursor or Copilot co-author trailer.
-5. Rewriting `main`, force-pushing, deleting branches, and merging into `main` wait for a separate explicit approval.
 
 Report the author, committer, and push account that were actually used. Never expose access tokens, passwords, private keys, or authentication secrets.

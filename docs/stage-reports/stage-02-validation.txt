@@ -1,0 +1,69 @@
+BalletFlow Stage 02 validation
+Remote Linux environment. No authentication token is included.
+Times in the headings are Europe/Kyiv (UTC+2). Maven Finished at lines are UTC.
+
+Environment:
+openjdk version "21.0.13.0.3"
+Apache Maven 3.8.7
+OS linux amd64
+mysql client: absent
+MySQL server: not reachable
+Connector/J directory resolved by Maven: com/mysql/mysql-connector-j/9.4.0
+
+===== mvn clean test =====
+Finished at: 2026-11-30T21:48:51Z
+BUILD SUCCESS
+Total time: 1.827 s
+DatabaseConfigTest: Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+DatabaseIntegrationTest: Tests run: 5, Failures: 0, Errors: 0, Skipped: 5
+BalletFlowApplicationSmokeTest: Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+WARNING: Unsupported JavaFX configuration: classes were loaded from 'unnamed module @7e0e6aa2'
+Tests run: 15, Failures: 0, Errors: 0, Skipped: 5
+
+===== mvn clean package =====
+Finished at: 2026-11-30T21:48:54Z
+BUILD SUCCESS
+Total time: 1.955 s
+Same test counts as mvn clean test, including Skipped: 5
+Artifact: target/balletflow-0.1.0-SNAPSHOT.jar
+
+===== mvn -q javafx:run =====
+A window titled BalletFlow opened at 840x520.
+The quiet flag hid the Maven summary, so BUILD SUCCESS was not printed.
+The window was closed and the shell prompt returned.
+
+===== SQL SHA-256 before and after =====
+7faf860798449e1dfff53447f660e662803f1b9f584369a28ba0de817e394a0e  database/original/my_project.sql
+8c9c04b690f5b4a0fe353d0fc135f1946f35925ceaeab4bb66236dd84f287d88  database/original/queries.sql
+
+===== verify-schema.sql =====
+Not executed. MySQL client and server were not available.
+
+===== Review, 1 December 2026, 00:03 Europe/Kyiv =====
+mvn clean test
+Finished at: 2026-11-30T22:03:20Z
+BUILD SUCCESS
+Total time: 1.857 s
+DatabaseConfigTest: Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+DatabaseIntegrationTest: Tests run: 5, Failures: 0, Errors: 0, Skipped: 5
+BalletFlowApplicationSmokeTest: Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+WARNING: Unsupported JavaFX configuration: classes were loaded from 'unnamed module @7e0e6aa2'
+Tests run: 15, Failures: 0, Errors: 0, Skipped: 5
+
+mvn clean package
+Finished at: 2026-11-30T22:03:25Z
+BUILD SUCCESS
+Total time: 1.929 s
+Same counts, including Skipped: 5
+Artifact: target/balletflow-0.1.0-SNAPSHOT.jar
+
+mvn -q javafx:run
+A window titled BalletFlow opened at 840x520.
+The quiet flag hid the Maven summary.
+The window was closed and the shell returned.
+
+verify-schema.sql: not executed. Expected counts are documented in database/README.md and are not actual results.
+
+Original SQL checksums after the review:
+7faf860798449e1dfff53447f660e662803f1b9f584369a28ba0de817e394a0e  database/original/my_project.sql
+8c9c04b690f5b4a0fe353d0fc135f1946f35925ceaeab4bb66236dd84f287d88  database/original/queries.sql

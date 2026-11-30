@@ -4,7 +4,7 @@ BalletFlow is a desktop application for managing a ballet school. This repositor
 
 **Stage 01 — Approved.** The application opens a welcome window. It does not store data yet.
 
-**Stage 02 — Ready to start after user approval.** Database integration has not been started.
+**Stage 02 — Implemented, not approved.** The project can open a MySQL connection. It still does not edit school records from the window. Approval waits for local MySQL validation.
 
 ## Technology
 
@@ -13,11 +13,11 @@ BalletFlow is a desktop application for managing a ballet school. This repositor
 | Language | Java 21 LTS |
 | User interface | JavaFX, FXML, and CSS |
 | Build | Maven |
-| Database (later stages) | MySQL 8 through JDBC |
+| Database | MySQL 8 through JDBC |
 | Tests | JUnit 5 |
 | Version control | Git |
 
-Stage 01 does not use Spring Boot or Hibernate. Database access, when it is added in Stage 02, will be written with JDBC so the SQL and the Java remain visible. The approved work is the ten-stage roadmap in [docs/project-plan.md](docs/project-plan.md).
+The project does not use Spring Boot or Hibernate. Stage 02 database access is written with JDBC so the SQL and the Java remain visible. The approved work is the ten-stage roadmap in [docs/project-plan.md](docs/project-plan.md). Stage 01 is approved. Stage 02 is not approved yet.
 
 ## Prerequisites
 
@@ -25,7 +25,33 @@ Stage 01 does not use Spring Boot or Hibernate. Database access, when it is adde
 - Maven 3.8 or newer
 - A desktop session, when you want to see the window
 
-MySQL is not required for Stage 01.
+MySQL 8 is required only for the database health check and the integration tests. The Stage 01 welcome screen and its smoke test do not open a connection.
+
+## Database
+
+The application database is named `balletflow`. Create it with the scripts in [database/README.md](database/README.md). The original files in `database/original/` stay unchanged and are not the script that creates `balletflow`.
+
+Set these variables in the shell. Do not commit the password.
+
+```bash
+export DB_HOST=localhost
+export DB_PORT=3306
+export DB_NAME=balletflow
+export DB_USER=your_mysql_user
+export DB_PASSWORD=your_mysql_password
+```
+
+`DB_HOST`, `DB_PORT`, and `DB_NAME` may be omitted. They default to `localhost`, `3306`, and `balletflow`. `DB_USER` and `DB_PASSWORD` are required.
+
+Check the connection:
+
+```bash
+mvn -q org.codehaus.mojo:exec-maven-plugin:3.5.0:java -Dexec.mainClass=com.balletflow.config.DatabaseHealthCheck
+```
+
+The command prints the selected database, the server version, and the table names. It does not print the password. A missing setting or a refused login prints one error line and exits with status 1.
+
+The design of the 15 tables is in [docs/database-design.md](docs/database-design.md).
 
 Check the installed tools:
 
@@ -44,7 +70,7 @@ mvn clean package
 mvn javafx:run
 ```
 
-`mvn clean test` compiles the application and runs the JUnit 5 smoke test.
+`mvn clean test` compiles the application and runs the JUnit 5 tests. The Stage 01 smoke tests and the database configuration tests run without MySQL. The database integration tests are skipped when MySQL cannot be reached. The summary lists skipped tests separately from passed tests.
 
 `mvn clean package` compiles the application, runs the tests, and writes the jar to `target/`.
 
