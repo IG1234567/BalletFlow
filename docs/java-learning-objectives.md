@@ -13,6 +13,22 @@ After this stage, a student should be able to explain and modify the following.
 5. **CSS kept apart from Java.** Changing a color does not require a change to `WelcomeController`.
 6. **A JUnit 5 test.** `@Test` marks a test method. `@BeforeAll` starts the JavaFX toolkit once, because loading FXML needs it. The test fails if the welcome view does not show the text `BalletFlow`.
 7. **Classpath resources.** The FXML and CSS files are loaded with `Class.getResource`, not with a path on one developer's computer.
+8. **A Maven profile for a platform library.** JavaFX native jars use a classifier. The project selects `linux`, `linux-aarch64`, `win`, `mac`, or `mac-aarch64` from the operating system. The property is not hardcoded to Windows, because that would break a Linux build.
+
+## Roadmap
+
+The course continues through ten stages. Only Stage 01 is implemented, and it is approved. Stage 02 is ready to start after explicit approval and has not been started. Stages 03 through 10 stay locked until the previous stage is approved. The names below are the approved plan in `docs/project-plan.md`.
+
+1. Project Foundation
+2. Database Integration
+3. Java Domain Model and OOP
+4. Repository and Service Layer
+5. JavaFX UI and Dashboard
+6. School Administration
+7. Attendance and Payments
+8. Performances, Analytics and Reports
+9. Testing, Security and Quality
+10. GitHub Portfolio Release
 
 ## Not practiced yet
 

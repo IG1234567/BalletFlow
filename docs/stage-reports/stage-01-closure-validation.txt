@@ -1,0 +1,83 @@
+BalletFlow Stage 01 closure validation
+Remote Linux environment. This log does not include the user-provided Windows results.
+Times in the headings are Europe/Kyiv (UTC+2). Maven Finished at lines are UTC.
+No authentication token is included.
+
+===== mvn -version =====
+Apache Maven 3.8.7
+Maven home: /usr/share/maven
+Java version: 21.0.13.0.3, vendor: Ubuntu, runtime: /usr/lib/jvm/java-21-openjdk-amd64
+Default locale: en_US, platform encoding: UTF-8
+OS name: "linux", version: "6.12.113+", arch: "amd64", family: "unix"
+
+===== javafx.platform =====
+mvn help:evaluate -Dexpression=javafx.platform -DforceStdout
+linux
+
+The javafx:run process used these module-path jars:
+javafx-base-21.0.13-linux.jar
+javafx-controls-21.0.13-linux.jar
+javafx-fxml-21.0.13-linux.jar
+javafx-graphics-21.0.13-linux.jar
+
+===== mvn clean test =====
+Started: 2026-11-30 23:03:58 EET
+Finished at: 2026-11-30T21:04:00Z
+BUILD SUCCESS
+Total time: 1.687 s
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+WARNING: Unsupported JavaFX configuration: classes were loaded from 'unnamed module @2de8284b'
+
+===== mvn clean package =====
+Started: 2026-11-30 23:04:00 EET
+Finished at: 2026-11-30T21:04:02Z
+BUILD SUCCESS
+Total time: 1.549 s
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+WARNING: Unsupported JavaFX configuration: classes were loaded from 'unnamed module @2de8284b'
+Artifact: target/balletflow-0.1.0-SNAPSHOT.jar
+Size: 9435 bytes
+SHA-256: 8fd4d9fa8b38dbd106327e2f3eea5e5b8e0c2d0ef8e5b5f459c7825e7975b1a1
+
+===== mvn javafx:run =====
+Finished at: 2026-11-30T21:05:27Z
+BUILD SUCCESS
+Total time: 16.225 s
+Window title: BalletFlow
+Client size: 840x520
+Visible heading: BalletFlow
+Visible subtitle: Ballet School Management System
+Background: cream
+Accent above the heading: burgundy
+The window was closed from its title bar, and Maven then printed BUILD SUCCESS.
+
+===== SQL SHA-256 =====
+7faf860798449e1dfff53447f660e662803f1b9f584369a28ba0de817e394a0e  database/original/my_project.sql
+8c9c04b690f5b4a0fe353d0fc135f1946f35925ceaeab4bb66236dd84f287d88  database/original/queries.sql
+Both match the checksums recorded before the JavaFX fix.
+The SQL files were not modified and were not executed.
+
+===== GitHub authentication observed during this validation =====
+gh auth status: active account cursor, protocol https
+gh api user: HTTP 403, Resource not accessible by integration
+This log recorded the checks above. It does not by itself publish a commit.
+
+===== Repeat before the closure commit =====
+mvn clean test
+Finished at: 2026-11-30T21:20:57Z (23:20 Europe/Kyiv)
+BUILD SUCCESS
+Total time: 1.659 s
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+WARNING: Unsupported JavaFX configuration: classes were loaded from 'unnamed module @2de8284b'
+
+mvn clean package
+Finished at: 2026-11-30T21:20:59Z (23:20 Europe/Kyiv)
+BUILD SUCCESS
+Total time: 1.730 s
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+WARNING: Unsupported JavaFX configuration: classes were loaded from 'unnamed module @2de8284b'
+Artifact: target/balletflow-0.1.0-SNAPSHOT.jar
+
+SQL SHA-256 repeated and unchanged:
+7faf860798449e1dfff53447f660e662803f1b9f584369a28ba0de817e394a0e  database/original/my_project.sql
+8c9c04b690f5b4a0fe353d0fc135f1946f35925ceaeab4bb66236dd84f287d88  database/original/queries.sql
