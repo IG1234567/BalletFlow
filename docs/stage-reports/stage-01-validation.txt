@@ -1,0 +1,282 @@
+==== date ====
+2026-11-30T20:42:56Z
+==== java ====
+openjdk version "21.0.13.0.3" 2026-10-24
+OpenJDK Runtime Environment (build 21.0.13.0.3+1-1-24.04.1-Ubuntu)
+OpenJDK 64-Bit Server VM (build 21.0.13.0.3+1-1-24.04.1-Ubuntu, mixed mode, sharing)
+==== javac ====
+javac 21.0.13.0.3
+==== mvn ====
+[1mApache Maven 3.8.7[m
+Maven home: /usr/share/maven
+Java version: 21.0.13.0.3, vendor: Ubuntu, runtime: /usr/lib/jvm/java-21-openjdk-amd64
+Default locale: en_US, platform encoding: UTF-8
+OS name: "linux", version: "6.12.113+", arch: "amd64", family: "unix"
+==== which ====
+/usr/bin/java
+/usr/bin/javac
+/usr/bin/mvn
+/usr/lib/jvm/java-21-openjdk-amd64/bin/java
+JAVA_HOME=unset
+==== active profiles ====
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< com.balletflow:balletflow >----------------------
+[INFO] Building BalletFlow 0.1.0-SNAPSHOT
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- maven-help-plugin:3.5.2:active-profiles (default-cli) @ balletflow ---
+[INFO] 
+Active Profiles for Project 'com.balletflow:balletflow:jar:0.1.0-SNAPSHOT':
+
+The following profiles are active:
+
+ - javafx-linux-x64 (source: com.balletflow:balletflow:0.1.0-SNAPSHOT)
+
+
+
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.235 s
+[INFO] Finished at: 2026-11-30T20:42:57Z
+[INFO] ------------------------------------------------------------------------
+==== javafx.platform ====
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< com.balletflow:balletflow >----------------------
+[INFO] Building BalletFlow 0.1.0-SNAPSHOT
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- maven-help-plugin:3.5.2:evaluate (default-cli) @ balletflow ---
+[INFO] No artifact parameter specified, using 'com.balletflow:balletflow:jar:0.1.0-SNAPSHOT' as project.
+[INFO] 
+linux
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.222 s
+[INFO] Finished at: 2026-11-30T20:42:58Z
+[INFO] ------------------------------------------------------------------------
+
+==== dependency tree ====
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< com.balletflow:balletflow >----------------------
+[INFO] Building BalletFlow 0.1.0-SNAPSHOT
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- maven-dependency-plugin:2.8:tree (default-cli) @ balletflow ---
+[INFO] com.balletflow:balletflow:jar:0.1.0-SNAPSHOT
+[INFO] +- org.openjfx:javafx-base:jar:linux:21.0.13:compile
+[INFO] +- org.openjfx:javafx-graphics:jar:linux:21.0.13:compile
+[INFO] +- org.openjfx:javafx-controls:jar:linux:21.0.13:compile
+[INFO] \- org.openjfx:javafx-fxml:jar:linux:21.0.13:compile
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.487 s
+[INFO] Finished at: 2026-11-30T20:42:59Z
+[INFO] ------------------------------------------------------------------------
+==== simulated windows aarch64 ====
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< com.balletflow:balletflow >----------------------
+[INFO] Building BalletFlow 0.1.0-SNAPSHOT
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- maven-help-plugin:3.5.2:active-profiles (default-cli) @ balletflow ---
+[INFO] 
+Active Profiles for Project 'com.balletflow:balletflow:jar:0.1.0-SNAPSHOT':
+
+The following profiles are active:
+
+ - javafx-windows-aarch64 (source: com.balletflow:balletflow:0.1.0-SNAPSHOT)
+
+
+
+[INFO] 
+[INFO] ---------------------< com.balletflow:balletflow >----------------------
+[INFO] Building BalletFlow 0.1.0-SNAPSHOT
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- maven-dependency-plugin:2.8:tree (default-cli) @ balletflow ---
+[INFO] com.balletflow:balletflow:jar:0.1.0-SNAPSHOT
+[INFO] +- org.openjfx:javafx-base:jar:win:21.0.13:compile
+[INFO] +- org.openjfx:javafx-graphics:jar:win:21.0.13:compile
+[INFO] +- org.openjfx:javafx-controls:jar:win:21.0.13:compile
+[INFO] \- org.openjfx:javafx-fxml:jar:win:21.0.13:compile
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.516 s
+[INFO] Finished at: 2026-11-30T20:43:00Z
+[INFO] ------------------------------------------------------------------------
+==== simulated windows amd64 ====
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< com.balletflow:balletflow >----------------------
+[INFO] Building BalletFlow 0.1.0-SNAPSHOT
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- maven-help-plugin:3.5.2:active-profiles (default-cli) @ balletflow ---
+[INFO] 
+Active Profiles for Project 'com.balletflow:balletflow:jar:0.1.0-SNAPSHOT':
+
+The following profiles are active:
+
+ - javafx-windows-x64 (source: com.balletflow:balletflow:0.1.0-SNAPSHOT)
+
+
+
+[INFO] 
+[INFO] ---------------------< com.balletflow:balletflow >----------------------
+[INFO] Building BalletFlow 0.1.0-SNAPSHOT
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- maven-dependency-plugin:2.8:tree (default-cli) @ balletflow ---
+[INFO] com.balletflow:balletflow:jar:0.1.0-SNAPSHOT
+[INFO] +- org.openjfx:javafx-base:jar:win:21.0.13:compile
+[INFO] +- org.openjfx:javafx-graphics:jar:win:21.0.13:compile
+[INFO] +- org.openjfx:javafx-controls:jar:win:21.0.13:compile
+[INFO] \- org.openjfx:javafx-fxml:jar:win:21.0.13:compile
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.513 s
+[INFO] Finished at: 2026-11-30T20:43:01Z
+[INFO] ------------------------------------------------------------------------
+==== simulated linux aarch64 ====
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< com.balletflow:balletflow >----------------------
+[INFO] Building BalletFlow 0.1.0-SNAPSHOT
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- maven-help-plugin:3.5.2:active-profiles (default-cli) @ balletflow ---
+[INFO] 
+Active Profiles for Project 'com.balletflow:balletflow:jar:0.1.0-SNAPSHOT':
+
+The following profiles are active:
+
+ - javafx-linux-aarch64 (source: com.balletflow:balletflow:0.1.0-SNAPSHOT)
+
+
+
+[INFO] 
+[INFO] ---------------------< com.balletflow:balletflow >----------------------
+[INFO] Building BalletFlow 0.1.0-SNAPSHOT
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- maven-dependency-plugin:2.8:tree (default-cli) @ balletflow ---
+[INFO] com.balletflow:balletflow:jar:0.1.0-SNAPSHOT
+[INFO] +- org.openjfx:javafx-base:jar:linux-aarch64:21.0.13:compile
+[INFO] +- org.openjfx:javafx-graphics:jar:linux-aarch64:21.0.13:compile
+[INFO] +- org.openjfx:javafx-controls:jar:linux-aarch64:21.0.13:compile
+[INFO] \- org.openjfx:javafx-fxml:jar:linux-aarch64:21.0.13:compile
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.548 s
+[INFO] Finished at: 2026-11-30T20:43:02Z
+[INFO] ------------------------------------------------------------------------
+==== clean test ====
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< com.balletflow:balletflow >----------------------
+[INFO] Building BalletFlow 0.1.0-SNAPSHOT
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- maven-clean-plugin:2.5:clean (default-clean) @ balletflow ---
+[INFO] Deleting /workspace/target
+[INFO] 
+[INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ balletflow ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Copying 2 resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.1:compile (default-compile) @ balletflow ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 11 source files with javac [debug release 21] to target/classes
+[INFO] 
+[INFO] --- maven-resources-plugin:2.6:testResources (default-testResources) @ balletflow ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] skip non existing resourceDirectory /workspace/src/test/resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.1:testCompile (default-testCompile) @ balletflow ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 21] to target/test-classes
+[INFO] 
+[INFO] --- maven-surefire-plugin:3.5.6:test (default-test) @ balletflow ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.balletflow.BalletFlowApplicationSmokeTest
+Nov 30, 2026 8:43:04 PM com.sun.javafx.application.PlatformImpl startup
+WARNING: Unsupported JavaFX configuration: classes were loaded from 'unnamed module @2de8284b'
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.394 s -- in com.balletflow.BalletFlowApplicationSmokeTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.776 s
+[INFO] Finished at: 2026-11-30T20:43:04Z
+[INFO] ------------------------------------------------------------------------
+==== clean package ====
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< com.balletflow:balletflow >----------------------
+[INFO] Building BalletFlow 0.1.0-SNAPSHOT
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- maven-clean-plugin:2.5:clean (default-clean) @ balletflow ---
+[INFO] Deleting /workspace/target
+[INFO] 
+[INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ balletflow ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] Copying 2 resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.1:compile (default-compile) @ balletflow ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 11 source files with javac [debug release 21] to target/classes
+[INFO] 
+[INFO] --- maven-resources-plugin:2.6:testResources (default-testResources) @ balletflow ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] skip non existing resourceDirectory /workspace/src/test/resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.1:testCompile (default-testCompile) @ balletflow ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 21] to target/test-classes
+[INFO] 
+[INFO] --- maven-surefire-plugin:3.5.6:test (default-test) @ balletflow ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.balletflow.BalletFlowApplicationSmokeTest
+Nov 30, 2026 8:43:06 PM com.sun.javafx.application.PlatformImpl startup
+WARNING: Unsupported JavaFX configuration: classes were loaded from 'unnamed module @2de8284b'
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.309 s -- in com.balletflow.BalletFlowApplicationSmokeTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- maven-jar-plugin:2.4:jar (default-jar) @ balletflow ---
+[INFO] Building jar: /workspace/target/balletflow-0.1.0-SNAPSHOT.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.728 s
+[INFO] Finished at: 2026-11-30T20:43:07Z
+[INFO] ------------------------------------------------------------------------
+==== sql checksums ====
+7faf860798449e1dfff53447f660e662803f1b9f584369a28ba0de817e394a0e  database/original/my_project.sql
+8c9c04b690f5b4a0fe353d0fc135f1946f35925ceaeab4bb66236dd84f287d88  database/original/queries.sql
