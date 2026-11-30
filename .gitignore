@@ -1,0 +1,29 @@
+# Maven build output
+target/
+
+# Compiled class files left outside target/
+*.class
+
+# Logs
+*.log
+
+# IDE and editor files
+.idea/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+.vscode/
+*.swp
+*~
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Local configuration and secrets. Never commit passwords or connection strings.
+.env
+*.env
+application-local.properties
