@@ -1,0 +1,33 @@
+# Java learning objectives
+
+The objectives below are written for a university Java course. Stage 01 practices the first group. The later groups are listed so the purpose of the empty packages is clear. They are not implemented.
+
+## Practiced in Stage 01
+
+After this stage, a student should be able to explain and modify the following.
+
+1. **A Maven layout.** Production code is under `src/main/java`, resources are under `src/main/resources`, and tests are under `src/test/java`. `mvn test` and `mvn package` are different lifecycle goals.
+2. **Packages as boundaries.** `com.balletflow.controller` is not a folder name only. It is the package declared at the top of the controller, and it matches the directory.
+3. **The JavaFX lifecycle.** `main` calls `launch`. JavaFX then calls `start(Stage)` on the JavaFX application thread. Controls are created and updated on that thread.
+4. **FXML and the controller.** `fx:controller` selects the class. `fx:id` selects the field. `initialize` runs after injection. The visible title is set in Java so the test can observe it.
+5. **CSS kept apart from Java.** Changing a color does not require a change to `WelcomeController`.
+6. **A JUnit 5 test.** `@Test` marks a test method. `@BeforeAll` starts the JavaFX toolkit once, because loading FXML needs it. The test fails if the welcome view does not show the text `BalletFlow`.
+7. **Classpath resources.** The FXML and CSS files are loaded with `Class.getResource`, not with a path on one developer's computer.
+
+## Not practiced yet
+
+These objectives belong to later stages. The packages exist so the names are already familiar.
+
+- Design small domain classes with clear fields and constructors (`model`).
+- Validate input and report the result without using a JavaFX control (`validation`).
+- Choose checked or unchecked exceptions and avoid catching `Exception` (`exception`).
+- Open a JDBC `Connection`, use a `PreparedStatement`, and close both (`repository`).
+- Keep SQL parameters out of the source repository (`config`).
+- Put a use case in a service method that a controller can call (`service`).
+- Remove duplication only when a second caller appears (`util`).
+
+## How to study this stage
+
+1. Run `mvn javafx:run` and confirm the window title and the heading.
+2. Change the subtitle in `welcome-view.fxml`, run the application again, and see the smoke test fail for the old expected subtitle.
+3. Restore the subtitle, then change only the title color in `app.css` and confirm that no Java file had to change.
